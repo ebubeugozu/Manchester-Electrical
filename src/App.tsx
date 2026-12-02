@@ -18,17 +18,21 @@ import { HomePage } from './pages/HomePage';
 import { SocialHousingPage } from './pages/SocialHousingPage';
 import { TestingCompliancePage } from './pages/TestingCompliancePage';
 
-function normalizePath(pathname: string): PageSlug {
-  const clean = pathname.endsWith('/') ? pathname : `${pathname}/`;
+type RouteMatch = PageSlug | 'not-found';
+
+function normalizePath(pathname: string): RouteMatch {
+  const trimmed = pathname.trim().toLowerCase();
+  if (trimmed === '' || trimmed === '/' || trimmed === '/index.html') return '/';
+  const clean = trimmed.endsWith('/') ? trimmed : `${trimmed}/`;
   if (clean === '/social-housing-associations/') return '/social-housing-associations/';
   if (clean === '/periodic-inspecting-and-testing/') return '/periodic-inspecting-and-testing/';
   if (clean === '/about/') return '/about/';
   if (clean === '/contact/') return '/contact/';
-  return '/';
+  return 'not-found';
 }
 
 export default function App() {
-  const [currentPath, setCurrentPath] = useState<PageSlug>(() =>
+  const [currentRoute, setCurrentRoute] = useState<RouteMatch>(() =>
     normalizePath(window.location.pathname)
   );
   const [preselectedService, setPreselectedService] = useState<string | undefined>(undefined);
@@ -39,21 +43,50 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(normalizePath(window.location.pathname));
+      const nextRoute = normalizePath(window.location.pathname);
+      setCurrentRoute(nextRoute);
+      if (window.location.hash) {
+        const id = window.location.hash.slice(1);
+        requestAnimationFrame(() => {
+          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Synchronise SEO metadata, canonical URL, and JSON-LD structured data per route
+  // Scroll to section anchor on direct URL visit with hash
   useEffect(() => {
-    const meta = PAGE_METADATA[currentPath];
-    document.title = meta.title;
+    if (window.location.hash) {
+      const id = window.location.hash.slice(1);
+      requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+  }, []);
 
+  // Synchronise SEO metadata, canonical URL, noindex preview lock, and JSON-LD structured data per route
+  useEffect(() => {
     const setMetaTag = (selector: string, content: string) => {
       const el = document.querySelector(selector);
       if (el) el.setAttribute('content', content);
     };
+
+    // Always enforce preview noindex protection across all client-side route transitions
+    setMetaTag('meta[name="robots"]', 'noindex, nofollow');
+
+    if (currentRoute === 'not-found') {
+      document.title = 'Page Not Found | Manchester Electrical';
+      setMetaTag(
+        'meta[name="description"]',
+        'The requested page could not be found on the Manchester Electrical preview website.'
+      );
+      return;
+    }
+
+    const meta = PAGE_METADATA[currentRoute];
+    document.title = meta.title;
 
     setMetaTag('meta[name="description"]', meta.description);
     setMetaTag('meta[property="og:title"]', meta.ogTitle);
@@ -62,7 +95,7 @@ export default function App() {
     setMetaTag('meta[name="twitter:description"]', meta.ogDescription);
 
     const origin = window.location.origin;
-    const canonicalUrl = `${origin}${currentPath}`;
+    const canonicalUrl = `${origin}${currentRoute}`;
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
@@ -73,13 +106,13 @@ export default function App() {
 
     // JSON-LD Structured Data matched strictly to visible page content
     const activeFaqs =
-      currentPath === '/'
+      currentRoute === '/'
         ? HOMEPAGE_FAQS
-        : currentPath === '/social-housing-associations/'
+        : currentRoute === '/social-housing-associations/'
         ? SOCIAL_HOUSING_FAQS
-        : currentPath === '/periodic-inspecting-and-testing/'
+        : currentRoute === '/periodic-inspecting-and-testing/'
         ? TESTING_FAQS
-        : currentPath === '/contact/'
+        : currentRoute === '/contact/'
         ? CONTACT_FAQS
         : [];
 
@@ -117,7 +150,7 @@ export default function App() {
             name: 'Home',
             item: `${origin}/`,
           },
-          ...(currentPath !== '/'
+          ...(currentRoute !== '/'
             ? [
                 {
                   '@type': 'ListItem',
@@ -156,7 +189,7 @@ export default function App() {
       '@context': 'https://schema.org',
       '@graph': graph,
     });
-  }, [currentPath]);
+  }, [currentRoute]);
 
   const handleNavigate = useCallback(
     (path: PageSlug, anchor?: string, servicePreselect?: string) => {
@@ -165,10 +198,13 @@ export default function App() {
         setProgrammeDraft(null);
       }
       const nextUrl = anchor ? `${path}#${anchor}` : path;
-      if (window.location.pathname !== path || window.location.hash !== (anchor ? `#${anchor}` : '')) {
+      if (
+        normalizePath(window.location.pathname) !== path ||
+        window.location.hash !== (anchor ? `#${anchor}` : '')
+      ) {
         window.history.pushState({}, '', nextUrl);
       }
-      setCurrentPath(path);
+      setCurrentRoute(path);
 
       requestAnimationFrame(() => {
         if (anchor) {
@@ -188,36 +224,69 @@ export default function App() {
     setProgrammeDraft(draft);
     setPreselectedService(undefined);
     window.history.pushState({}, '', '/contact/');
-    setCurrentPath('/contact/');
+    setCurrentRoute('/contact/');
     requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: 'auto' });
     });
   }, []);
 
+  const headerActivePath: PageSlug = currentRoute === 'not-found' ? '/' : currentRoute;
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#101827]">
-      <Header currentPath={currentPath} onNavigate={handleNavigate} />
+      <Header currentPath={headerActivePath} onNavigate={handleNavigate} />
 
       <main id="main-content" className="flex-1">
-        {currentPath === '/' && <HomePage onNavigate={handleNavigate} />}
-        {currentPath === '/social-housing-associations/' && (
+        {currentRoute === '/' && <HomePage onNavigate={handleNavigate} />}
+        {currentRoute === '/social-housing-associations/' && (
           <SocialHousingPage
             onNavigate={handleNavigate}
             onStartProgrammeEnquiry={handleStartProgrammeEnquiry}
           />
         )}
-        {currentPath === '/periodic-inspecting-and-testing/' && (
+        {currentRoute === '/periodic-inspecting-and-testing/' && (
           <TestingCompliancePage onNavigate={handleNavigate} />
         )}
-        {currentPath === '/about/' && (
+        {currentRoute === '/about/' && (
           <AboutWorkPage onNavigate={handleNavigate} onOpenPolicy={setActivePolicy} />
         )}
-        {currentPath === '/contact/' && (
+        {currentRoute === '/contact/' && (
           <ContactPage
             preselectedService={preselectedService}
             programmeDraft={programmeDraft}
             onOpenPolicy={setActivePolicy}
           />
+        )}
+        {currentRoute === 'not-found' && (
+          <section className="bg-[#F6F7F9] py-20 sm:py-28">
+            <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12">
+              <div className="max-w-2xl bg-white border border-[#DCE2E8] rounded-2xl p-8 sm:p-12">
+                <p className="font-mono text-xs text-[#475569] mb-3">HTTP 404 · PAGE NOT FOUND</p>
+                <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0B1626] leading-tight">
+                  The page you requested could not be found.
+                </h1>
+                <p className="mt-4 text-base text-[#475569] leading-relaxed">
+                  Please use the navigation links above or return to the Manchester Electrical homepage to explore our social housing, testing and electrical contracting services.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-4">
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('/')}
+                    className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-[9px] bg-[#F5C542] hover:bg-[#E5B32E] text-[#0B1626] font-semibold text-sm transition-colors"
+                  >
+                    Return to Homepage
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('/contact/')}
+                    className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-[9px] bg-[#0B1626] hover:bg-[#132438] text-white font-semibold text-sm transition-colors"
+                  >
+                    Contact &amp; Enquiries
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
         )}
       </main>
 

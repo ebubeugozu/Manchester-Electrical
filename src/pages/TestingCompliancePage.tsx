@@ -344,7 +344,7 @@ export const TestingCompliancePage: React.FC<TestingCompliancePageProps> = ({ on
                 Only appropriately authorised personnel may remove a Distribution Network Operator (DNO) main supply cut-out fuse. Tampering with unmetered cut-outs without authorisation is hazardous and unlawful.
               </p>
               <p className="text-base text-[#475569] leading-relaxed">
-                Manchester Electrical is SIP-registered and DNO-authorised for cut-out removal, installing 100A double-pole isolators and resealing with unique engineer-traceable pliers—having completed more than 12,000 installations over five+ years.
+                Manchester Electrical is SIP-registered and DNO-authorised for cut-out removal by individually authorised operatives installing 100A double-pole isolators and resealing with individually identifiable sealing equipment—completing more than 12,000 installations over five+ years nationwide.
               </p>
               <SiteImage
                 asset={MEDIA_ASSETS.featureIsolator}
@@ -394,7 +394,10 @@ export const TestingCompliancePage: React.FC<TestingCompliancePageProps> = ({ on
                 &ldquo;{VERIFIED_TESTIMONIALS[1].quote}&rdquo;
               </p>
               <footer className="mt-5 pt-4 border-t border-[#DCE2E8] text-sm font-semibold text-[#0B1626]">
-                {VERIFIED_TESTIMONIALS[1].author} · {VERIFIED_TESTIMONIALS[1].role} ({VERIFIED_TESTIMONIALS[1].organisation})
+                {VERIFIED_TESTIMONIALS[1].author} · {VERIFIED_TESTIMONIALS[1].role}
+                {VERIFIED_TESTIMONIALS[1].organisation
+                  ? ` (${VERIFIED_TESTIMONIALS[1].organisation})`
+                  : ''}
               </footer>
             </blockquote>
           </div>

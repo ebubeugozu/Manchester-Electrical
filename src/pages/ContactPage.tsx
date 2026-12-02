@@ -276,12 +276,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                         PROTOTYPE DEMO CONFIRMATION · {submittedRef}
                       </p>
                       <h3 className="font-display text-xl font-bold text-[#0B1626] mt-1">
-                        Enquiry structure validated (Demo State)
+                        Demo preview: Your enquiry has not been transmitted
                       </h3>
                     </div>
                   </div>
                   <p className="text-sm text-[#475569] leading-relaxed">
-                    This prospective redesign prototype has validated your enquiry locally without transmitting personal details externally. In production WordPress deployment via Fluent Forms Free, this submission routes to Manchester Electrical&apos;s team inbox and optional CRM pipeline for <strong className="text-[#0B1626]">{form.pathway}</strong>.
+                    This form demonstrates the proposed project enquiry experience for <strong className="text-[#0B1626]">{form.pathway}</strong>. No personal details were sent to Manchester Electrical, Epix or any external CRM.
                   </p>
                   <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-[#DCE2E8] text-xs">
                     <div>

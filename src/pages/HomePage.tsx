@@ -243,7 +243,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 Social housing compliance requires more than technical competence on the tools. Housing providers need predictable resident access coordination, consistent BS 7671 reporting, prompt C1/C2/FI remedial completion and clear audit trails.
               </p>
               <p className="mt-4 text-base text-slate-300 leading-relaxed">
-                As a preferred electrical contractor for housing providers including MSV Housing and Irwell Valley Housing, we deliver EICR cycles, electric radiator upgrades, ventilation programmes and specialist 100A double-pole isolator rollouts.
+                Trusted by housing providers including MSV and Irwell Valley Homes (IVH), we deliver EICR cycles, responsive repairs, electric radiator upgrades, ventilation programmes and specialist 100A double-pole isolator rollouts.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <button
@@ -410,7 +410,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   DNO-authorised 100A double-pole isolator installations.
                 </h2>
                 <p className="mt-4 text-base text-[#475569] leading-relaxed">
-                  With over 12,000 installations completed across more than five years, Manchester Electrical is SIP-registered and DNO-authorised to safely remove main electrical cut-outs, install 100A isolators and reseal supplies with uniquely traceable engineer pliers.
+                  With more than 12,000 installations completed over five years, Manchester Electrical is SIP-registered and DNO-authorised for main cut-out removal by individually authorised operatives using individually identifiable sealing equipment—available nationwide for specialist isolator programmes.
                 </p>
               </div>
               <SiteImage
@@ -535,7 +535,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   {VERIFIED_TESTIMONIALS[0].author}
                 </p>
                 <p className="text-sm text-slate-300">
-                  {VERIFIED_TESTIMONIALS[0].role} · {VERIFIED_TESTIMONIALS[0].organisation}
+                  {VERIFIED_TESTIMONIALS[0].role}
+                  {VERIFIED_TESTIMONIALS[0].organisation
+                    ? ` · ${VERIFIED_TESTIMONIALS[0].organisation}`
+                    : ''}
                 </p>
               </div>
               <p className="text-xs text-slate-400">{VERIFIED_TESTIMONIALS[0].context}</p>
@@ -553,7 +556,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <footer className="mt-6 pt-4 border-t border-white/10">
                   <p className="font-display font-bold text-white text-sm">{t.author}</p>
                   <p className="text-xs text-slate-300 mt-0.5">
-                    {t.role} · {t.organisation}
+                    {t.role}
+                    {t.organisation ? ` · ${t.organisation}` : ''}
                   </p>
                 </footer>
               </blockquote>

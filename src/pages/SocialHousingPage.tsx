@@ -61,7 +61,7 @@ export const SocialHousingPage: React.FC<SocialHousingPageProps> = ({
               </div>
 
               <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-300">
-                <span>Preferred contractor for MSV Housing &amp; Irwell Valley</span>
+                <span>Trusted by housing providers including MSV and Irwell Valley Homes (IVH)</span>
                 <span aria-hidden="true" className="text-slate-500">·</span>
                 <span>Epix Evidence &amp; Certification</span>
               </div>
@@ -92,7 +92,7 @@ export const SocialHousingPage: React.FC<SocialHousingPageProps> = ({
 
             <div className="lg:col-span-7 space-y-4 text-base sm:text-lg text-[#475569] leading-relaxed">
               <p>
-                Managing electrical safety across thousands of tenanted homes demands disciplined access coordination, consistent BS 7671 coding and immediate visibility of completed certificates.
+                Managing electrical safety across thousands of tenanted homes demands disciplined access coordination, consistent BS 7671 coding and clear visibility of completed certificates.
               </p>
               <p>
                 When contractors delay paperwork or fail to document isolation seals properly, asset management teams are left chasing compliance evidence before audits. Manchester Electrical bridges site execution and audit governance with structured Epix reporting and direct leadership involvement.
@@ -172,7 +172,7 @@ export const SocialHousingPage: React.FC<SocialHousingPageProps> = ({
                 Top-scoring contractor in external client audits for three consecutive months.
               </h2>
               <p className="text-sm text-slate-300 leading-relaxed">
-                Reported directly by MSV Housing&apos;s Electrical Safety Manager following independent external compliance audits of contractor standards.
+                Reported by Electrical Safety Manager Chris Topham following external compliance audits of contractor standards.
               </p>
             </div>
 
@@ -186,7 +186,10 @@ export const SocialHousingPage: React.FC<SocialHousingPageProps> = ({
                 </span>
                 <span className="text-slate-300">
                   {' '}
-                  — {VERIFIED_TESTIMONIALS[0].role}, {VERIFIED_TESTIMONIALS[0].organisation}
+                  — {VERIFIED_TESTIMONIALS[0].role}
+                  {VERIFIED_TESTIMONIALS[0].organisation
+                    ? `, ${VERIFIED_TESTIMONIALS[0].organisation}`
+                    : ''}
                 </span>
               </footer>
             </blockquote>
@@ -213,6 +216,9 @@ export const SocialHousingPage: React.FC<SocialHousingPageProps> = ({
                 &ldquo;{VERIFIED_TESTIMONIALS[1].quote}&rdquo;
                 <footer className="mt-3 font-semibold text-[#0B1626]">
                   {VERIFIED_TESTIMONIALS[1].author} · {VERIFIED_TESTIMONIALS[1].role}
+                  {VERIFIED_TESTIMONIALS[1].organisation
+                    ? `, ${VERIFIED_TESTIMONIALS[1].organisation}`
+                    : ''}
                 </footer>
               </blockquote>
             </div>
@@ -272,7 +278,10 @@ export const SocialHousingPage: React.FC<SocialHousingPageProps> = ({
                   &ldquo;{VERIFIED_TESTIMONIALS[2].quote}&rdquo;
                 </p>
                 <footer className="mt-4 text-xs font-semibold text-[#0B1626]">
-                  {VERIFIED_TESTIMONIALS[2].author} · {VERIFIED_TESTIMONIALS[2].role} ({VERIFIED_TESTIMONIALS[2].organisation})
+                  {VERIFIED_TESTIMONIALS[2].author} · {VERIFIED_TESTIMONIALS[2].role}
+                  {VERIFIED_TESTIMONIALS[2].organisation
+                    ? ` (${VERIFIED_TESTIMONIALS[2].organisation})`
+                    : ''}
                 </footer>
               </blockquote>
             </div>

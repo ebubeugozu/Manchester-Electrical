@@ -310,10 +310,10 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({
                 <strong className="text-[#0B1626]">Information Collected &amp; Lawful Bases:</strong> When you submit a project enquiry, we process contact details (name, email, telephone, organisation, project postcode and scope notes) strictly to respond to your enquiry and prepare quotations (pre-contractual steps or legitimate business interests). Optional marketing updates are never preselected and rely strictly on explicit, withdrawable consent.
               </p>
               <p>
-                <strong className="text-[#0B1626]">Retention &amp; Recipients:</strong> Enquiry records are retained only for periods necessary to manage quotations, statutory electrical certification obligations and client communications. Data is not sold to third parties.
+                <strong className="text-[#0B1626]">Retention &amp; Recipients (Proposed Draft):</strong> Proposed retention periods, third-party processors and any international transfer disclosures must be confirmed against {COMPANY_INFO.registeredName}&apos;s actual data-handling practices before live publication. This preview concept does not transmit enquiry submissions or activate third-party trackers.
               </p>
               <p>
-                <strong className="text-[#0B1626]">Your Rights &amp; Complaints Process:</strong> You hold rights of access, rectification, erasure, restriction, portability and objection, as well as the right to withdraw consent at any time. To raise a data protection complaint directly with us, email {COMPANY_INFO.email} — complaints are acknowledged promptly and reviewed without undue delay in line with ICO Data (Use and Access) Act expectations. You also retain the right to lodge a complaint with the Information Commissioner&apos;s Office (ico.org.uk).
+                <strong className="text-[#0B1626]">Your Rights &amp; Complaints Process:</strong> Individuals hold UK GDPR rights including access, rectification, erasure, restriction, portability, objection and consent withdrawal, plus the right to complain directly to the controller ({COMPANY_INFO.email}) or to the Information Commissioner&apos;s Office (ico.org.uk).
               </p>
             </>
           )}

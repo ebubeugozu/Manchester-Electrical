@@ -290,7 +290,8 @@ export const AboutWorkPage: React.FC<AboutWorkPageProps> = ({ onNavigate, onOpen
                   <footer className="mt-5 pt-4 border-t border-[#DCE2E8]">
                     <p className="font-display font-bold text-sm text-[#0B1626]">{t.author}</p>
                     <p className="text-xs text-[#475569] mt-0.5">
-                      {t.role} · {t.organisation}
+                      {t.role}
+                      {t.organisation ? ` · ${t.organisation}` : ''}
                     </p>
                   </footer>
                 </blockquote>

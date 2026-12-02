@@ -102,39 +102,37 @@ export interface TestimonialItem {
   quote: string;
   author: string;
   role: string;
-  organisation: string;
+  organisation?: string;
   context: string;
   highlight?: string;
 }
 
 export const VERIFIED_TESTIMONIALS: TestimonialItem[] = [
   {
-    id: 'chris-topham-msv',
+    id: 'chris-topham-audit',
     quote:
       'Our external auditors have also recognised the high standards maintained, consistently ranking Manchester Electrical as our top-scoring contractor for three consecutive months since audits began. This achievement speaks volumes about the quality of service, expertise, and dedication of the entire team. We highly value this partnership and look forward to continuing our collaboration.',
     author: 'Chris Topham',
     role: 'Electrical Safety Manager',
-    organisation: 'MSV Housing',
-    context: 'Preferred electrical contractor — social housing compliance & EICR programmes',
+    context: 'External audit feedback — three consecutive months as top-scoring contractor',
     highlight: 'Top-scoring contractor in external client audits for three consecutive months',
   },
   {
-    id: 'adam-kidd-eicr',
+    id: 'adam-kidd-msv',
     quote:
-      'Manchester Electrical delivered our EICR programme to a very high standard. From any queries through to receiving certification, the whole process was quick and easy as the portal they use, Epix, holds jobs with all relevant information, photographic evidence and downloadable certification whenever we need it.',
+      'From any queries to receiving certification the whole process was quick and easy as the portal they use Epix has jobs with all the relevant information regarding the whole process with photographic evidence and certification can be downloaded when we need it as they generally are available a few days, this makes getting all certification easy and convenient.',
     author: 'Adam Kidd',
     role: 'Electrical Qualifying Supervisor',
-    organisation: 'MSV Housing',
-    context: 'Multi-property EICR programme & Epix digital certificate workflow',
+    organisation: 'MSV',
+    context: 'Preferred electrical contractor for MSV — EICR programmes & Epix portal access',
   },
   {
-    id: 'chris-rawcliffe-irwell',
+    id: 'chris-rawcliffe-radiator',
     quote:
       'I am delighted with the choice of contractor in Manchester Electrical on the electric radiator upgrade project. Kev immediately immersed himself in the project and provided a very professional service with a very well qualified and experienced team.',
     author: 'Chris Rawcliffe',
     role: 'Planned Surveyor — Asset Management',
-    organisation: 'Irwell Valley Housing',
-    context: 'Planned asset management & electric radiator upgrade programme',
+    context: 'Planned asset management — electric radiator upgrade project',
   },
 ];
 
@@ -189,8 +187,8 @@ export const CORE_SERVICES: ServiceSolution[] = [
       'Specialist DNO-authorised main cut-out removal and 100A double-pole isolator installations, with over 12,000 installations completed across 5+ years.',
     details: [
       'Wylex Standard Rec2, Rec2SPD (surge protection), Rec4 4-pole & Click DB750',
-      'SIP Safe Isolation registered engineers with unique traceable sealing pliers',
-      'Available across Greater Manchester and nationwide for housing portfolios',
+      'SIP-registered, individually authorised operatives with identifiable sealing equipment',
+      'Specialist isolator installation service available nationwide across the UK',
     ],
     targetPath: '/periodic-inspecting-and-testing/',
     anchor: 'double-pole-isolators',
@@ -258,12 +256,12 @@ export const ACCREDITATIONS: AccreditationItem[] = [
   {
     code: 'TRUSTMARK',
     name: 'TrustMark Registered Business',
-    detail: 'Government-endorsed quality standards across domestic and residential electrical work.',
+    detail: 'Government-endorsed quality registration (Licence No. 1635451) across residential electrical work.',
   },
   {
     code: 'SIP / DNO',
-    name: 'DNO Cut-Out & SIP Authorised',
-    detail: 'Authorised for main cut-out removal and safe isolation with traceable engineer sealing.',
+    name: 'DNO Cut-Out & SIP Registered',
+    detail: 'Individually authorised operatives for main cut-out removal with identifiable sealing equipment.',
   },
   {
     code: 'EPIX',
@@ -286,50 +284,50 @@ export const PROJECT_EXPERIENCE: ProjectExperienceItem[] = [
   {
     id: 'eicr-programme',
     category: 'Social Housing Compliance',
-    title: 'Multi-Property EICR Inspection & Certification Programme',
-    clientType: 'Housing Association (MSV Housing)',
+    title: 'Multi-Property EICR Inspection & Epix Certification',
+    clientType: 'Housing Association (MSV)',
     scopeSummary:
-      'Ongoing delivery of Electrical Installation Condition Reports across occupied residential properties alongside rapid C1, C2 and FI remedial follow-through.',
+      'Delivery of Electrical Installation Condition Reports and electrical works ranging from small repairs to large-scale housing programmes.',
     deliveryApproach:
-      'Managed end-to-end via Epix with resident appointment coordination, photographic verification at key stages and immediate digital NAPIT certificate upload.',
+      'Managed via Epix with resident appointment coordination, photographic job evidence and downloadable certification generally available within a few days.',
     outcomeReference:
-      'Ranked top-scoring contractor in external client audits for three consecutive months (Chris Topham, Electrical Safety Manager, MSV).',
+      'Preferred electrical contractor for MSV (Adam Kidd, Electrical Qualifying Supervisor, MSV).',
   },
   {
     id: 'radiator-upgrade',
     category: 'Planned Asset Management',
-    title: 'Electric Radiator Upgrade Programme',
-    clientType: 'Housing Association (Irwell Valley Housing)',
+    title: 'Electric Radiator Upgrade Project',
+    clientType: 'Housing Asset Management',
     scopeSummary:
       'Coordinated replacement and electrical upgrading of domestic heating circuits and electric radiator installations across managed residential stock.',
     deliveryApproach:
       'Hands-on project leadership, structured resident communication and qualified engineering teams working to planned asset management schedules.',
     outcomeReference:
-      'Commended by Planned Surveyor Chris Rawcliffe for immediate project immersion, efficiency and experienced delivery.',
+      'Commended by Planned Surveyor — Asset Management Chris Rawcliffe for collaborative delivery, team efficiency and professionalism.',
   },
   {
     id: 'isolator-rollout',
     category: 'Specialist DNO Isolator Works',
     title: '100A Double-Pole Isolator Installation Programmes',
-    clientType: 'Housing Associations & Portfolio Landlords',
+    clientType: 'Housing Associations & Portfolio Landlords (Nationwide)',
     scopeSummary:
       'Over 12,000 installations of 100 amp double-pole isolators (Wylex Rec2, Rec2SPD, Rec4 and Click DB750) completed across more than five years.',
     deliveryApproach:
-      'DNO-authorised main cut-out removal by SIP-registered engineers using uniquely numbered sealing pliers and photographic stage evidence.',
+      'SIP-registered and DNO-authorised cut-out removal by individually authorised operatives using individually identifiable sealing equipment and documented records.',
     outcomeReference:
-      'Enables safe electrical isolation ahead of consumer unit upgrades and multi-trade maintenance programmes.',
+      'Enables safe electrical isolation ahead of consumer unit upgrades and multi-trade maintenance programmes across the UK.',
   },
   {
     id: 'ventilation-upgrades',
-    category: 'Indoor Air Quality & Maintenance',
-    title: 'Domestic Ventilation & PIV Upgrade Projects',
-    clientType: 'Social Housing & Residential Landlords',
+    category: 'Ventilation & Audited Compliance',
+    title: 'Domestic Ventilation, PIV & Audited Contractor Standards',
+    clientType: 'Social Housing Providers',
     scopeSummary:
       'Installation of extractor fans and loft-mounted Positive Input Ventilation (PIV) units with dedicated electrical feeds and fused isolation.',
     deliveryApproach:
-      'Survey-led specification matched to room layout and moisture profile, paired with clean containment and post-installation testing.',
+      'Survey-led specification matched to property layout, paired with clean containment, post-installation testing and documented audit records.',
     outcomeReference:
-      'Supports housing providers in addressing condensation risk and maintaining compliant, healthy living environments.',
+      'External client audit feedback from Electrical Safety Manager Chris Topham ranked Manchester Electrical top-scoring contractor for three consecutive months.',
   },
 ];
 
@@ -374,12 +372,12 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
   {
     question: 'Does Manchester Electrical work with housing associations and local authorities?',
     answer:
-      'Yes. Social housing electrical compliance is a core part of our business. We support housing providers such as MSV Housing and Irwell Valley Housing with EICR cycles, remedial works, electric radiator upgrades, ventilation projects and double-pole isolator programmes.',
+      'Yes. Social housing electrical compliance is a core part of our business. We work with housing providers including MSV and Irwell Valley Homes (IVH) across EICR cycles, remedial works, responsive maintenance, electric radiator upgrades, ventilation projects and double-pole isolator programmes.',
   },
   {
     question: 'Can Manchester Electrical manage electrical testing programmes across multiple properties?',
     answer:
-      'Yes. We coordinate multi-property EICR inspection schedules and use the Epix portal so asset managers and safety leads can monitor progress, inspect photographic evidence and download NAPIT electrical certificates.',
+      'Yes. We coordinate multi-property EICR inspection schedules and use the Epix portal so asset managers and safety leads can track jobs, inspect photographic evidence and download electrical certificates, generally available within a few days.',
   },
   {
     question: 'What is an EICR and how often is it required in the UK?',
